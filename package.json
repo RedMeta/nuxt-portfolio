@@ -1,3 +1,4 @@
+
 {
   "name": "nuxt-portfolio",
   "type": "module",
@@ -7,6 +8,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
