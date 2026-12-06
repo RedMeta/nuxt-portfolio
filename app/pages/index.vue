@@ -1,12 +1,36 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import importedCvUrl from '~/assets/Alfred_Sinameta_CV_2026.pdf?url'
 
 const cvUrl = importedCvUrl.replace(/\?t=\d+$/, '')
+const selectedWorkflow = ref(0)
+const expandedExperience = ref<number | null>(0)
 
 useSeoMeta({
   title: 'Alfred Sinameta — Full Stack Developer',
   description: 'Sviluppatore full stack a Ceccano, Italia. Creo applicazioni web e API, dal frontend all’infrastruttura.'
 })
+
+const workflowSteps = [
+  {
+    name: 'Frontend',
+    title: 'L’esperienza',
+    stack: 'Next.js · Vue.js',
+    description: 'Progetto interfacce accessibili, curate e veloci, con attenzione a chi le usa.'
+  },
+  {
+    name: 'Backend',
+    title: 'La logica',
+    stack: 'Node.js · API',
+    description: 'Collego l’interfaccia a servizi affidabili e API pensate per crescere.'
+  },
+  {
+    name: 'Infrastruttura',
+    title: 'La consegna',
+    stack: 'Docker · Linux',
+    description: 'Porto il prodotto in produzione, curando ambienti, deploy e manutenzione.'
+  }
+]
 
 const experience = [
   {
@@ -58,6 +82,7 @@ const skillGroups = [
     skills: ['Docker', 'Linux', 'Git', 'Nginx', 'AWS', 'Azure']
   }
 ]
+
 </script>
 
 <template>
@@ -85,60 +110,60 @@ const skillGroups = [
     <main>
       <section class="hero section-wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="availability-dot" /> CECCANO, ITALIA <span class="eyebrow-divider">/</span> FULL STACK DEVELOPER</p>
-          <h1 id="hero-title">Dal primo<br><span class="accent-text">pixel</span> al<br class="mobile-break"> deploy<span class="accent-text">.</span></h1>
+          <p class="eyebrow"><span class="availability-dot" /> DISPONIBILE A NUOVE SFIDE</p>
+          <h1 id="hero-title">DAL PRIMO<br>PIXEL AL<br><span>DEPLOY.</span></h1>
           <p class="hero-description">
             Sviluppo applicazioni web e API, seguendo ogni passaggio:
             dall’interfaccia all’infrastruttura.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#percorso">Scopri il mio percorso <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="mailto:alfredsinameta00@gmail.com">Parliamone <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#percorso">IL MIO PERCORSO <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="mailto:alfredsinameta00@gmail.com">PARLIAMONE <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <span>CECCANO, ITALIA</span>
+            <span>WEB / API / INFRASTRUTTURA</span>
           </div>
         </div>
 
-        <div class="hero-visual" role="img" aria-label="Schema del mio flusso di lavoro: interfaccia, API, dati e deploy">
-          <div class="visual-orbit orbit-one" />
-          <div class="visual-orbit orbit-two" />
-          <div class="visual-caption"><span>WORKFLOW / 001</span><span>END TO END</span></div>
+        <div class="hero-visual" role="group" aria-label="Esplora il mio flusso di lavoro">
+          <div class="visual-caption"><span>COME LAVORO</span><span>01 — 03</span></div>
+          <span class="visual-stamp" aria-hidden="true">FULL<br>STACK</span>
           <div class="flow-card">
-            <div class="flow-heading"><span>UN PRODOTTO, OGNI LIVELLO</span><span class="flow-live"><i /> ONLINE</span></div>
-            <div class="flow-step">
-              <span class="flow-number">01</span>
-              <div><small>FRONTEND</small><strong>L’esperienza</strong></div>
-              <span class="flow-stack">Next.js · Vue.js</span>
-            </div>
-            <div class="flow-connector"><span /></div>
-            <div class="flow-step">
-              <span class="flow-number">02</span>
-              <div><small>BACKEND</small><strong>La logica</strong></div>
-              <span class="flow-stack">Node.js · API</span>
-            </div>
-            <div class="flow-connector"><span /></div>
-            <div class="flow-step">
-              <span class="flow-number">03</span>
-              <div><small>INFRASTRUTTURA</small><strong>La consegna</strong></div>
-              <span class="flow-stack">Docker · Linux</span>
-            </div>
-            <div class="flow-footer"><span>DAL CODICE ALLA PRODUZIONE</span><span>●</span></div>
+            <div class="flow-heading"><span>UN PRODOTTO, OGNI LIVELLO</span><span class="flow-live"><i /> LIVE</span></div>
+            <p class="flow-intro">Scegli un livello e scopri come contribuisco.</p>
+            <template v-for="(step, index) in workflowSteps" :key="step.name">
+              <button
+                type="button"
+                class="flow-step"
+                :class="{ 'is-active': selectedWorkflow === index }"
+                :aria-pressed="selectedWorkflow === index"
+                @click="selectedWorkflow = index"
+              >
+                <span class="flow-number">0{{ index + 1 }}</span>
+                <span class="flow-step-copy"><small>{{ step.name }}</small><strong>{{ step.title }}</strong></span>
+                <span class="flow-stack" aria-hidden="true">+</span>
+              </button>
+            </template>
+            <p class="flow-insight" aria-live="polite">{{ workflowSteps[selectedWorkflow].description }}</p>
+            <div class="flow-footer"><span>{{ workflowSteps[selectedWorkflow].stack }}</span><span>0{{ selectedWorkflow + 1 }} / 03</span></div>
           </div>
-          <span class="visual-index">A / 01</span>
         </div>
       </section>
 
-      <section class="intro-strip" aria-label="Profilo">
+      <section class="intro-strip" aria-label="In breve">
         <div class="strip-inner">
-          <p><span class="strip-label">FOCUS</span> Web app <b>·</b> API <b>·</b> Infrastruttura</p>
-          <p><span class="strip-label">FORMAZIONE</span> 42 Roma Luiss <b>·</b> 2020 — 2023</p>
-          <p><span class="strip-label">LINGUE</span> Italiano <b>·</b> Inglese B1</p>
+          <p><span class="strip-label">FOCUS</span> WEB APP <b>✳</b> API <b>✳</b> INFRASTRUTTURA</p>
+          <p><span class="strip-label">BASE</span> CECCANO, ITALIA <b>✳</b> 42 ROMA LUISS</p>
+          <p><span class="strip-label">LINGUE</span> ITALIANO <b>✳</b> INGLESE B1</p>
         </div>
       </section>
 
       <section id="percorso" class="section-wrap experience-section">
         <div class="section-heading">
           <div>
-            <p class="section-kicker"><span>01</span> / ESPERIENZA</p>
-            <h2>Imparare.<br><em>Costruire. Iterare.</em></h2>
+            <p class="section-kicker"><span>01</span> / IL PERCORSO</p>
+            <h2>Esperienza<br>fatta di <em>progetti.</em></h2>
           </div>
           <p class="section-summary">Esperienza in team di sviluppo, tra prodotti enterprise, servizi backend e funzionalità pensate per le persone che li usano.</p>
         </div>
@@ -153,12 +178,23 @@ const skillGroups = [
                   <h3>{{ job.company }}</h3>
                   <p class="job-role">{{ job.role }}</p>
                 </div>
-                <span class="job-arrow" aria-hidden="true">↗</span>
+                <button
+                  type="button"
+                  class="job-disclosure"
+                  :aria-label="`${expandedExperience === index ? 'Nascondi' : 'Mostra'} i dettagli di ${job.company}`"
+                  :aria-expanded="expandedExperience === index"
+                  :aria-controls="`experience-details-${index}`"
+                  @click="expandedExperience = expandedExperience === index ? null : index"
+                >
+                  <span class="job-arrow" aria-hidden="true">{{ expandedExperience === index ? '−' : '+' }}</span>
+                </button>
               </div>
-              <ul>
-                <li v-for="detail in job.details" :key="detail">{{ detail }}</li>
-              </ul>
-              <p class="job-stack">{{ job.stack }}</p>
+              <div :id="`experience-details-${index}`" v-show="expandedExperience === index">
+                <ul>
+                  <li v-for="detail in job.details" :key="detail">{{ detail }}</li>
+                </ul>
+                <p class="job-stack">{{ job.stack }}</p>
+              </div>
             </div>
           </article>
         </div>
@@ -168,8 +204,8 @@ const skillGroups = [
         <div class="section-wrap">
           <div class="section-heading stack-heading">
             <div>
-              <p class="section-kicker"><span>02</span> / TOOLKIT</p>
-              <h2>Gli strumenti<br><em>del mestiere.</em></h2>
+              <p class="section-kicker"><span>02</span> / LA CASSETTA DEGLI ATTREZZI</p>
+              <h2>Scelgo gli strumenti.<br><em>Risolvo problemi.</em></h2>
             </div>
             <p class="section-summary">La tecnologia giusta per risolvere il problema, con attenzione a tutto il sistema e non solo a un singolo layer.</p>
           </div>
@@ -191,7 +227,7 @@ const skillGroups = [
         <div class="section-heading education-heading">
           <div>
             <p class="section-kicker"><span>03</span> / FORMAZIONE</p>
-            <h2>Fondamenta<br><em>solide.</em></h2>
+            <h2>Le basi, poi<br><em>sempre avanti.</em></h2>
           </div>
         </div>
         <div class="education-grid">
@@ -219,7 +255,7 @@ const skillGroups = [
           <p class="section-kicker"><span>04</span> / CONTATTI</p>
           <div class="contact-layout">
             <div>
-              <h2>Hai un’idea<br>da mettere <em>in moto?</em></h2>
+              <h2>Hai un’idea?<br>Facciamola<br><em>funzionare.</em></h2>
               <p class="contact-copy">Scrivimi: mi fa piacere parlare di prodotti web, tecnologia e nuove sfide.</p>
             </div>
             <div class="contact-links">
