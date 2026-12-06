@@ -89,7 +89,11 @@ const skillGroups = [
   <div id="top" class="portfolio">
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Alfred Sinameta, inizio pagina">
-        <span class="brand-mark">AS</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2.5-14-3 18" />
+          </svg>
+        </span>
         <span class="brand-copy">
           <strong>ALFRED SINAMETA</strong>
           <small>FULL STACK DEVELOPER</small>
@@ -110,15 +114,15 @@ const skillGroups = [
     <main>
       <section class="hero section-wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="availability-dot" /> DISPONIBILE A NUOVE SFIDE</p>
-          <h1 id="hero-title">DAL PRIMO<br>PIXEL AL<br><span>DEPLOY.</span></h1>
+          <p class="eyebrow"><span class="availability-dot" /> DISPONIBILE A NUOVE SFIDE <span class="eyebrow-location">· CECCANO</span></p>
+          <h1 id="hero-title">Costruisco<br>prodotti web<br><span>end to end.</span></h1>
           <p class="hero-description">
             Sviluppo applicazioni web e API, seguendo ogni passaggio:
             dall’interfaccia all’infrastruttura.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#percorso">IL MIO PERCORSO <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="mailto:alfredsinameta00@gmail.com">PARLIAMONE <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#percorso">Esplora il percorso <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="mailto:alfredsinameta00@gmail.com">Parliamone <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-meta">
             <span>CECCANO, ITALIA</span>
@@ -127,11 +131,11 @@ const skillGroups = [
         </div>
 
         <div class="hero-visual" role="group" aria-label="Esplora il mio flusso di lavoro">
-          <div class="visual-caption"><span>COME LAVORO</span><span>01 — 03</span></div>
+          <div class="visual-caption"><span>SYSTEM MAP / FULL STACK</span><span>01 — 03</span></div>
           <span class="visual-stamp" aria-hidden="true">FULL<br>STACK</span>
           <div class="flow-card">
-            <div class="flow-heading"><span>UN PRODOTTO, OGNI LIVELLO</span><span class="flow-live"><i /> LIVE</span></div>
-            <p class="flow-intro">Scegli un livello e scopri come contribuisco.</p>
+            <div class="flow-heading"><span>IL FLUSSO DI UN PRODOTTO</span><span class="flow-live"><i /> END TO END</span></div>
+            <p class="flow-intro">Dal browser all’infrastruttura.</p>
             <template v-for="(step, index) in workflowSteps" :key="step.name">
               <button
                 type="button"
@@ -266,7 +270,11 @@ const skillGroups = [
           </div>
           <footer class="site-footer">
             <a class="brand footer-brand" href="#top">
-              <span class="brand-mark">AS</span>
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2.5-14-3 18" />
+                </svg>
+              </span>
               <span class="brand-copy"><strong>ALFRED SINAMETA</strong><small>FULL STACK DEVELOPER</small></span>
             </a>
             <span>CECCANO, ITALIA <span class="footer-divider">/</span> 2026</span>
