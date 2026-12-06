@@ -89,7 +89,11 @@ const skillGroups = [
   <div id="top" class="portfolio">
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Alfred Sinameta, inizio pagina">
-        <span class="brand-mark">AS</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2.5-14-3 18" />
+          </svg>
+        </span>
         <span class="brand-copy">
           <strong>ALFRED SINAMETA</strong>
           <small>FULL STACK DEVELOPER</small>
@@ -266,7 +270,11 @@ const skillGroups = [
           </div>
           <footer class="site-footer">
             <a class="brand footer-brand" href="#top">
-              <span class="brand-mark">AS</span>
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2.5-14-3 18" />
+                </svg>
+              </span>
               <span class="brand-copy"><strong>ALFRED SINAMETA</strong><small>FULL STACK DEVELOPER</small></span>
             </a>
             <span>CECCANO, ITALIA <span class="footer-divider">/</span> 2026</span>
