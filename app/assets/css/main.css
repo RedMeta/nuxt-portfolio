@@ -4,10 +4,10 @@
 :root {
   color-scheme: dark;
   --ink: #e8e9e5;
-  --muted: #9a9e9a;
+  --muted: #b2b8ae;
   --paper: #101311;
   --panel: #171b18;
-  --line: #2b302b;
+  --line: #3a4039;
   --acid: #c8f169;
   --display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
 }
@@ -26,6 +26,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -37,6 +39,11 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--acid);
+  outline-offset: 4px;
 }
 
 button,
@@ -76,7 +83,7 @@ a {
   border: 1px solid var(--acid);
   border-radius: 50%;
   color: var(--acid);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.06em;
 }
@@ -87,13 +94,13 @@ a {
 }
 
 .brand-copy strong {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.12em;
 }
 
 .brand-copy small {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.17em;
 }
 
@@ -101,7 +108,11 @@ a {
   display: flex;
   gap: 34px;
   color: #c0c3bf;
-  font-size: 12px;
+  font-size: 15px;
+}
+
+.main-nav a {
+  padding-block: 10px;
 }
 
 .main-nav a,
@@ -120,7 +131,7 @@ a {
 
 .header-link {
   color: var(--acid);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .header-link span,
@@ -150,7 +161,7 @@ a {
 .site-footer > span,
 .back-to-top {
   font-family: var(--display);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
 }
@@ -164,15 +175,15 @@ a {
 
 .availability-dot,
 .flow-live i {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--acid);
   box-shadow: 0 0 12px #c8f16980;
 }
 
 .eyebrow-divider {
-  color: #565c56;
+  color: #a0a89f;
 }
 
 .hero h1 {
@@ -191,8 +202,8 @@ a {
 .hero-description {
   max-width: 440px;
   margin: 0;
-  color: #aeb2ad;
-  font-size: 15px;
+  color: #c1c6be;
+  font-size: 18px;
   line-height: 1.75;
 }
 
@@ -204,12 +215,12 @@ a {
 }
 
 .button {
-  min-height: 46px;
+  min-height: 50px;
   display: inline-flex;
   align-items: center;
   gap: 20px;
   padding: 0 17px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   transition: transform 180ms ease, background 180ms ease;
 }
@@ -229,7 +240,7 @@ a {
 
 .text-link {
   color: #c7cbc5;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .hero-visual {
@@ -286,8 +297,8 @@ a {
 .visual-caption,
 .visual-index {
   position: absolute;
-  color: #6f766f;
-  font-size: 8px;
+  color: #a5ada3;
+  font-size: 11px;
   letter-spacing: 0.15em;
 }
 
@@ -306,8 +317,8 @@ a {
 
 .flow-card {
   width: min(100%, 380px);
-  padding: 21px 22px 15px;
-  border: 1px solid #343b34;
+  padding: 25px 24px 18px;
+  border: 1px solid #505a4c;
   background: linear-gradient(145deg, #1d221e, #131714 75%);
   box-shadow: 0 24px 70px #00000050;
 }
@@ -317,8 +328,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #858c85;
-  font-size: 8px;
+  color: #b0b8ad;
+  font-size: 11px;
 }
 
 .flow-live {
@@ -326,27 +337,35 @@ a {
   align-items: center;
   gap: 6px;
   color: #c4c9c1;
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .flow-live i {
-  width: 5px;
-  height: 5px;
+  width: 7px;
+  height: 7px;
 }
 
 .flow-step {
   display: grid;
-  grid-template-columns: 27px 1fr auto;
+  grid-template-columns: 38px 1fr auto;
   align-items: center;
-  gap: 10px;
-  min-height: 67px;
-  border-bottom: 1px solid #2b302b;
+  gap: 12px;
+  min-height: 76px;
+  border-bottom: 1px solid #414a40;
 }
 
 .flow-number {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #82956a;
+  border-radius: 50%;
+  background: #c8f16912;
   color: var(--acid);
   font-family: var(--display);
-  font-size: 10px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .flow-step div {
@@ -355,23 +374,23 @@ a {
 }
 
 .flow-step small {
-  color: #788078;
-  font-size: 7px;
+  color: #aab3a7;
+  font-size: 10px;
 }
 
 .flow-step strong {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .flow-stack {
-  color: #8c938b;
-  font-size: 9px;
+  color: #c0c6bc;
+  font-size: 12px;
 }
 
 .flow-connector {
-  height: 12px;
-  margin-left: 13px;
+  height: 14px;
+  margin-left: 15px;
   border-left: 1px solid #627345;
 }
 
@@ -388,7 +407,7 @@ a {
 
 .flow-footer {
   padding-top: 14px;
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .flow-footer span:last-child {
@@ -402,7 +421,7 @@ a {
 
 .strip-inner {
   width: min(1180px, calc(100% - 64px));
-  min-height: 84px;
+  min-height: 96px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -413,7 +432,7 @@ a {
 .strip-inner p {
   margin: 0;
   color: #c7cbc5;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .strip-inner b {
@@ -424,8 +443,8 @@ a {
 
 .strip-label {
   margin-right: 12px;
-  color: #737b73;
-  font-size: 8px;
+  color: #a6afa2;
+  font-size: 10px;
 }
 
 .experience-section {
@@ -442,7 +461,7 @@ a {
 
 .section-kicker {
   margin: 0 0 20px;
-  color: #858c85;
+  color: #aab2a8;
 }
 
 .section-kicker span {
@@ -467,8 +486,8 @@ a {
 .section-summary {
   max-width: 340px;
   margin: 0 0 5px;
-  color: #9da39c;
-  font-size: 13px;
+  color: #bbc1b8;
+  font-size: 16px;
   line-height: 1.8;
 }
 
@@ -479,7 +498,7 @@ a {
 .experience-card {
   position: relative;
   display: grid;
-  grid-template-columns: 60px 170px 1fr;
+  grid-template-columns: 70px 180px 1fr;
   gap: 20px;
   padding: 34px 0 37px;
   border-bottom: 1px solid var(--line);
@@ -494,20 +513,23 @@ a {
 
 .timeline-marker span {
   display: grid;
-  width: 27px;
-  height: 27px;
+  width: 42px;
+  height: 42px;
   place-items: center;
-  border: 1px solid #46523b;
+  border: 1px solid #879a6d;
   border-radius: 50%;
+  background: #1b2318;
   color: var(--acid);
   font-family: var(--display);
-  font-size: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 0 0 4px #c8f16912;
 }
 
 .job-period {
   padding-top: 8px;
-  color: #858c85;
-  font-size: 9px;
+  color: #abb3a9;
+  font-size: 11px;
 }
 
 .job-content {
@@ -532,11 +554,11 @@ a {
 .job-role {
   margin: 6px 0 0;
   color: var(--acid);
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .job-arrow {
-  color: #697267;
+  color: #aab2a8;
   font-size: 18px;
 }
 
@@ -545,9 +567,9 @@ a {
   gap: 9px;
   margin: 23px 0 20px;
   padding: 0;
-  color: #aeb3ac;
-  font-size: 12px;
-  line-height: 1.65;
+  color: #c0c6bd;
+  font-size: 15px;
+  line-height: 1.7;
   list-style: none;
 }
 
@@ -569,8 +591,8 @@ a {
 
 .job-stack {
   margin: 0;
-  color: #7e867c;
-  font-size: 8px;
+  color: #a8b1a5;
+  font-size: 11px;
 }
 
 .stack-section {
@@ -585,60 +607,60 @@ a {
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid #343a34;
-  border-left: 1px solid #343a34;
+  gap: 14px;
 }
 
 .skill-card {
-  min-height: 245px;
-  padding: 22px 21px;
-  border-right: 1px solid #343a34;
-  border-bottom: 1px solid #343a34;
+  min-height: 310px;
+  padding: 29px 24px;
+  border: 1px solid #58634f;
+  background: linear-gradient(145deg, #20271f, #171b18 78%);
+  box-shadow: inset 0 2px 0 #c8f16935;
 }
 
 .skill-card-top {
   display: flex;
   justify-content: space-between;
-  color: #899187;
+  color: #adb6a8;
   font-family: var(--display);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .skill-card-top span:last-child {
   color: var(--acid);
-  font-size: 13px;
+  font-size: 19px;
 }
 
 .skill-card h3 {
-  margin: 29px 0 8px;
+  margin: 32px 0 10px;
   font-family: var(--display);
-  font-size: 21px;
+  font-size: 25px;
   font-weight: 600;
   letter-spacing: -0.04em;
 }
 
 .skill-card > p {
-  min-height: 34px;
+  min-height: 48px;
   margin: 0;
-  color: #919890;
-  font-size: 10px;
-  line-height: 1.6;
+  color: #c0c6bd;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .skill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 19px 0 0;
+  gap: 8px;
+  margin: 21px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .skill-list li {
-  padding: 6px 8px;
-  border: 1px solid #3b433b;
-  color: #c4c9c2;
-  font-size: 9px;
+  padding: 8px 10px;
+  border: 1px solid #748366;
+  color: #e0e5dc;
+  font-size: 13px;
 }
 
 .education-section {
@@ -660,7 +682,7 @@ a {
   min-height: 220px;
   padding: 25px;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid #465044;
   background: #141815;
 }
 
@@ -670,7 +692,7 @@ a {
 
 .education-period {
   color: var(--acid);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .education-card h3 {
@@ -685,8 +707,8 @@ a {
   z-index: 1;
   max-width: 340px;
   margin: 10px 0 0;
-  color: #a3a9a1;
-  font-size: 11px;
+  color: #c0c6bd;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -733,8 +755,8 @@ a {
 .contact-copy {
   max-width: 400px;
   margin: 21px 0 0;
-  color: #a3a9a1;
-  font-size: 13px;
+  color: #c0c6bd;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -750,8 +772,8 @@ a {
   justify-content: space-between;
   padding-bottom: 14px;
   border-bottom: 1px solid #394039;
-  color: #bfc5bc;
-  font-size: 12px;
+  color: #d3d8d0;
+  font-size: 15px;
   transition: color 180ms ease;
 }
 
@@ -761,7 +783,7 @@ a {
 }
 
 .contact-links .contact-email {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .site-footer {
@@ -775,8 +797,8 @@ a {
 
 .site-footer > span,
 .back-to-top {
-  color: #838b82;
-  font-size: 8px;
+  color: #aab2a8;
+  font-size: 10px;
 }
 
 .footer-divider {
@@ -809,11 +831,20 @@ a {
   }
 
   .flow-card {
-    padding-inline: 16px;
+    padding-inline: 18px;
+  }
+
+  .flow-step {
+    grid-template-columns: 36px 1fr auto;
+  }
+
+  .flow-number {
+    width: 32px;
+    height: 32px;
   }
 
   .flow-stack {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .strip-inner {
@@ -823,7 +854,7 @@ a {
   }
 
   .strip-inner p {
-    min-width: 30%;
+    min-width: 32%;
   }
 
   .skills-grid {
@@ -860,11 +891,11 @@ a {
   }
 
   .brand-copy strong {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .brand-copy small {
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .main-nav {
@@ -876,11 +907,11 @@ a {
     margin-top: 14px;
     padding-top: 13px;
     border-top: 1px solid var(--line);
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .header-link {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .hero {
@@ -890,7 +921,7 @@ a {
 
   .eyebrow {
     flex-wrap: wrap;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .hero h1 {
@@ -900,7 +931,7 @@ a {
 
   .hero-description {
     max-width: 380px;
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .hero-actions {
@@ -909,14 +940,14 @@ a {
   }
 
   .button {
-    min-height: 43px;
+    min-height: 48px;
     gap: 12px;
     padding-inline: 12px;
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .text-link {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .hero-visual {
@@ -936,6 +967,36 @@ a {
 
   .flow-card {
     width: min(100%, 370px);
+    padding-inline: 16px;
+  }
+
+  .flow-step {
+    grid-template-columns: 34px 1fr auto;
+    gap: 8px;
+    min-height: 72px;
+  }
+
+  .flow-number {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .flow-step small {
+    font-size: 9px;
+  }
+
+  .flow-step strong {
+    font-size: 15px;
+  }
+
+  .flow-stack {
+    font-size: 10px;
+  }
+
+  .flow-heading,
+  .flow-footer {
+    font-size: 9px;
   }
 
   .strip-inner {
@@ -945,7 +1006,7 @@ a {
   }
 
   .strip-inner p {
-    font-size: 10px;
+    font-size: 14px;
   }
 
   .experience-section,
@@ -964,11 +1025,11 @@ a {
 
   .section-summary {
     margin-top: 22px;
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .experience-card {
-    grid-template-columns: 32px 1fr;
+    grid-template-columns: 44px 1fr;
     gap: 9px 13px;
     padding-block: 25px;
   }
@@ -979,8 +1040,9 @@ a {
   }
 
   .timeline-marker span {
-    width: 25px;
-    height: 25px;
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
   }
 
   .job-period {
@@ -997,7 +1059,7 @@ a {
 
   .job-content ul {
     margin-block: 18px;
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .stack-section {
@@ -1006,30 +1068,32 @@ a {
 
   .skills-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
   .skill-card {
-    min-height: 230px;
-    padding: 17px 13px;
+    min-height: 320px;
+    padding: 21px 15px;
   }
 
   .skill-card h3 {
-    margin-top: 23px;
-    font-size: 18px;
+    margin-top: 27px;
+    font-size: 22px;
   }
 
   .skill-card > p {
-    font-size: 9px;
+    min-height: 62px;
+    font-size: 14px;
   }
 
   .skill-list {
-    gap: 5px;
-    margin-top: 14px;
+    gap: 6px;
+    margin-top: 17px;
   }
 
   .skill-list li {
-    padding: 5px 6px;
-    font-size: 8px;
+    padding: 7px 8px;
+    font-size: 12px;
   }
 
   .education-grid {
@@ -1039,7 +1103,7 @@ a {
   .education-card,
   .education-notes {
     grid-column: auto;
-    min-height: 190px;
+    min-height: 210px;
     padding: 21px;
   }
 
@@ -1062,7 +1126,7 @@ a {
   }
 
   .contact-links .contact-email {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .site-footer {
@@ -1076,11 +1140,35 @@ a {
   }
 
   .footer-brand .brand-copy strong {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .mobile-break {
     display: initial;
+  }
+}
+
+@media (max-width: 380px) {
+  .flow-card {
+    padding-inline: 12px;
+  }
+
+  .flow-step {
+    grid-template-columns: 32px 1fr auto;
+    gap: 6px;
+  }
+
+  .flow-number {
+    width: 28px;
+    height: 28px;
+  }
+
+  .flow-stack {
+    font-size: 9px;
+  }
+
+  .skill-card {
+    padding-inline: 12px;
   }
 }
 
