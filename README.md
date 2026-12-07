@@ -76,7 +76,7 @@ Check out the [deployment documentation](https://nuxt.com/docs/getting-started/d
 
 ## Deploying to Litepod
 
-The GitHub Actions workflow builds the app and publishes a container image to GHCR on pushes to `main` and `neo-brutalist`. It publishes a commit-SHA tag for each build and a branch tag (`main` or `neo-brutalist`); `latest` points to the default branch. You can also start a build from the Actions tab with **Build and publish container** → **Run workflow**.
+The GitHub Actions workflow builds the app and publishes a container image to GHCR on pushes to `main`. Manual runs are also supported from `main`. It publishes a commit-SHA tag and a `main` tag for each build; `latest` points to the default branch.
 
 The workflow uses `GITHUB_TOKEN`; no personal access token is needed. After the first successful publish, make the GHCR package public in its GitHub package settings so Litepod can pull it without registry credentials.
 
