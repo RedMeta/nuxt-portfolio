@@ -1,6 +1,3 @@
-@import "tailwindcss";
-@import "@nuxt/ui";
-
 :root {
   color-scheme: dark;
   --background: #090e18;
@@ -24,6 +21,37 @@ html {
   background: var(--background);
 }
 
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--cyan) var(--surface);
+    scrollbar-width: auto;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  border-left: 3px solid var(--line);
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--line);
+  background: var(--cyan);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--background);
+}
+
 body {
   margin: 0;
   background:
@@ -32,7 +60,7 @@ body {
   color: var(--ink);
   font-family: var(--display);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -67,42 +95,42 @@ button {
 
 .section-wrap,
 .site-header {
-  width: min(1200px, calc(100% - 72px));
+  width: min(1240px, calc(100% - 72px));
   margin-inline: auto;
 }
 
 .site-header {
-  min-height: 82px;
+  min-height: 88px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 28px;
   border-bottom: 1px solid var(--line);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
 }
 
 .brand-mark {
-  width: 39px;
-  height: 39px;
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
   border: 1px solid #3c5365;
   border-radius: 11px;
   background: linear-gradient(145deg, #172c3b, #101a28);
   color: var(--cyan);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.08em;
 }
 
 .brand-mark svg {
-  width: 21px;
-  height: 21px;
+  width: 22px;
+  height: 22px;
   overflow: visible;
   stroke: currentColor;
   stroke-linecap: round;
@@ -125,19 +153,29 @@ button {
   color: #8394a9;
   font-family: var(--mono);
   font-size: 9px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 29px;
+  gap: 30px;
   color: #b7c3d2;
-  font-size: 13px;
+  font-size: 14px;
+}
+
+.main-nav a {
+  padding-block: 8px;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover {
+  border-color: var(--cyan);
 }
 
 .main-nav a,
 .header-link,
+.theme-toggle,
 .text-link,
 .back-to-top {
   transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
@@ -145,6 +183,7 @@ button {
 
 .main-nav a:hover,
 .header-link:hover,
+.theme-toggle:hover,
 .text-link:hover,
 .back-to-top:hover {
   color: var(--cyan);
@@ -153,12 +192,13 @@ button {
 .header-link {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 12px;
+  gap: 14px;
+  padding: 0 15px;
   border: 1px solid #345066;
   border-radius: 7px;
   color: var(--cyan);
-  font-size: 12px;
+  font-size: 13px;
+  min-height: 42px;
 }
 
 .header-link:hover {
@@ -166,13 +206,45 @@ button {
   background: #66e4d10d;
 }
 
-.hero {
-  min-height: 640px;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+.theme-toggle {
+  display: inline-flex;
+  min-height: 42px;
   align-items: center;
-  gap: 66px;
-  padding-block: 74px 88px;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #345066;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--cyan);
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.theme-toggle:hover {
+  border-color: var(--cyan);
+  background: #66e4d10d;
+}
+
+.theme-toggle-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 64px;
+  padding-block: 72px 92px;
 }
 
 .hero-copy {
@@ -192,17 +264,17 @@ button {
 .site-footer > span,
 .back-to-top {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.12em;
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   margin: 0;
-  padding: 7px 10px;
+  padding: 8px 11px;
   border: 1px solid #304658;
   border-radius: 999px;
   background: #111b29;
@@ -212,8 +284,8 @@ button {
 
 .availability-dot,
 .flow-live i {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--cyan);
@@ -225,11 +297,11 @@ button {
 }
 
 .hero h1 {
-  margin: 26px 0 22px;
-  font-size: clamp(62px, 7.8vw, 106px);
+  margin: 28px 0 22px;
+  font-size: clamp(68px, 8.3vw, 116px);
   font-weight: 760;
-  line-height: 0.94;
-  letter-spacing: -0.085em;
+  line-height: 0.83;
+  letter-spacing: -0.105em;
 }
 
 .hero h1 span {
@@ -237,31 +309,32 @@ button {
 }
 
 .hero-description {
-  max-width: 440px;
+  max-width: 430px;
   margin: 0;
   color: #adbac9;
-  font-size: 17px;
-  line-height: 1.75;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 23px;
+  gap: 25px;
   margin-top: 30px;
 }
 
 .button {
-  min-height: 48px;
+  min-height: 50px;
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 15px;
+  gap: 18px;
+  padding: 0 16px;
   border: 1px solid #345066;
   border-radius: 7px;
   font-size: 12px;
   font-weight: 650;
   transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
+  letter-spacing: 0.04em;
 }
 
 .button:hover {
@@ -280,29 +353,30 @@ button {
 }
 
 .text-link {
-  padding-block: 7px;
+  padding-block: 8px;
   border-bottom: 1px solid #405165;
   color: #bac6d3;
   font-size: 12px;
+  letter-spacing: 0.04em;
 }
 
 .hero-meta {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  max-width: 490px;
-  margin-top: 43px;
-  padding-top: 12px;
+  gap: 18px;
+  max-width: 500px;
+  margin-top: 47px;
+  padding-top: 13px;
   border-top: 1px solid var(--line);
   color: #899aab;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.035em;
+  font-size: 10px;
+  letter-spacing: 0.08em;
 }
 
 .hero-visual {
   position: relative;
-  padding: 26px;
+  padding: 29px;
   border: 1px solid #2b3d51;
   border-radius: 15px;
   background:
@@ -314,7 +388,7 @@ button {
 .visual-caption {
   display: flex;
   justify-content: space-between;
-  padding-bottom: 16px;
+  padding-bottom: 19px;
   border-bottom: 1px solid #2d3d50;
   color: #8293a8;
   font-size: 9px;
@@ -337,7 +411,7 @@ button {
 }
 
 .flow-card {
-  padding-top: 18px;
+  padding-top: 20px;
 }
 
 .flow-heading,
@@ -347,7 +421,7 @@ button {
   justify-content: space-between;
   gap: 12px;
   color: #a7b5c5;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .flow-live {
@@ -358,26 +432,26 @@ button {
 }
 
 .flow-live i {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 .flow-intro {
-  margin: 13px 0 15px;
+  margin: 15px 0;
   color: #94a4b7;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .flow-step {
   position: relative;
   width: 100%;
-  min-height: 65px;
+  min-height: 68px;
   display: grid;
-  grid-template-columns: 36px 1fr 25px;
+  grid-template-columns: 38px 1fr 30px;
   align-items: center;
   gap: 12px;
-  margin-top: 8px;
-  padding: 8px 11px;
+  margin-top: 9px;
+  padding: 8px 12px;
   border: 1px solid #29394c;
   border-radius: 8px;
   background: #111b29;
@@ -399,15 +473,15 @@ button {
 }
 
 .flow-number {
-  width: 31px;
-  height: 31px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
   border: 1px solid #3a4b5e;
   border-radius: 50%;
   color: #9cafc1;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .flow-step.is-active .flow-number {
@@ -417,43 +491,43 @@ button {
 
 .flow-step-copy {
   display: grid;
-  gap: 1px;
+  gap: 2px;
 }
 
 .flow-step-copy small {
   color: #8799ad;
-  font-size: 8px;
+  font-size: 9px;
   text-transform: uppercase;
 }
 
 .flow-step-copy strong {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .flow-stack {
   color: #7893a2;
-  font-size: 18px;
+  font-size: 22px;
   text-align: center;
 }
 
 .flow-insight {
-  min-height: 62px;
+  min-height: 70px;
   display: flex;
   align-items: center;
-  margin: 15px 0 0;
-  padding: 10px 12px;
+  margin: 16px 0 0;
+  padding: 11px 13px;
   border: 1px solid #2a3c4d;
   border-left: 2px solid var(--cyan);
   border-radius: 6px;
   background: #0c1521;
   color: #aab9c8;
-  font-size: 11px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .flow-footer {
-  padding-top: 13px;
+  padding-top: 15px;
   color: #8ca0b2;
 }
 
@@ -463,8 +537,8 @@ button {
 }
 
 .strip-inner {
-  width: min(1200px, calc(100% - 72px));
-  min-height: 82px;
+  width: min(1240px, calc(100% - 72px));
+  min-height: 88px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -475,8 +549,8 @@ button {
 .strip-inner p {
   margin: 0;
   color: #c1ccda;
-  font-size: 11px;
-  letter-spacing: 0.035em;
+  font-size: 13px;
+  letter-spacing: 0.03em;
 }
 
 .strip-inner b {
@@ -486,28 +560,30 @@ button {
 }
 
 .strip-label {
-  margin-right: 7px;
+  margin-right: 8px;
   color: #8095a8;
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .experience-section {
-  padding-block: 115px 125px;
+  padding-block: 125px 135px;
 }
 
 .section-heading {
   display: flex;
   align-items: end;
   justify-content: space-between;
-  gap: 38px;
-  margin-bottom: 48px;
+  gap: 35px;
+  margin-bottom: 55px;
 }
 
 .section-kicker {
-  margin: 0 0 17px;
+  margin: 0 0 20px;
   color: #8798ab;
   font-size: 9px;
   text-transform: uppercase;
+  gap: 7px;
+  padding: 6px 9px;
 }
 
 .section-kicker span {
@@ -518,10 +594,10 @@ button {
 .section-heading h2,
 .contact-layout h2 {
   margin: 0;
-  font-size: clamp(40px, 5.2vw, 64px);
+  font-size: clamp(43px, 5.8vw, 72px);
   font-weight: 690;
-  line-height: 1.02;
-  letter-spacing: -0.065em;
+  line-height: 0.95;
+  letter-spacing: -0.08em;
 }
 
 .section-heading h2 em,
@@ -531,22 +607,23 @@ button {
 }
 
 .section-summary {
-  max-width: 350px;
-  margin: 0 0 4px;
+  max-width: 360px;
+  margin: 0 0 5px;
   color: #9baabd;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .timeline {
   border-top: 1px solid var(--line);
+  gap: 18px;
 }
 
 .experience-card {
   display: grid;
-  grid-template-columns: 45px 155px 1fr;
-  gap: 18px;
-  padding: 27px 0 30px;
+  grid-template-columns: 56px 160px 1fr;
+  gap: 22px;
+  padding: 25px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -560,17 +637,19 @@ button {
 .timeline-marker span {
   color: var(--cyan);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
+  width: 42px;
+  height: 42px;
 }
 
 .job-period {
-  padding-top: 8px;
+  padding-top: 11px;
   color: #8798ab;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .job-content {
-  max-width: 750px;
+  max-width: 760px;
 }
 
 .job-title-row {
@@ -583,24 +662,24 @@ button {
 .job-title-row h3,
 .education-card h3 {
   margin: 0;
-  font-size: 21px;
+  font-size: 24px;
   font-weight: 620;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.06em;
 }
 
 .job-role {
   margin: 4px 0 0;
   color: var(--cyan);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .job-disclosure {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  margin: -4px 0 0;
+  margin: -7px -7px 0 0;
   border: 1px solid #34465a;
   border-radius: 8px;
   background: #101a28;
@@ -617,33 +696,33 @@ button {
 }
 
 .job-arrow {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 1;
 }
 
 .job-content ul {
   display: grid;
-  gap: 7px;
-  margin: 17px 0 15px;
+  gap: 8px;
+  margin: 19px 0 17px;
   padding: 0;
   color: #aebaca;
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.6;
   list-style: none;
 }
 
 .job-content li {
   position: relative;
-  padding-left: 15px;
+  padding-left: 18px;
 }
 
 .job-content li::before {
   position: absolute;
   top: 9px;
   left: 0;
-  width: 5px;
-  height: 5px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--cyan);
   content: "";
@@ -653,10 +732,11 @@ button {
   margin: 0;
   color: #8297aa;
   font-size: 9px;
+  padding: 6px 9px;
 }
 
 .stack-section {
-  padding-block: 100px 110px;
+  padding-block: 110px 120px;
   border-block: 1px solid var(--line);
   background:
     radial-gradient(ellipse at 85% 50%, #1a344024, transparent 34rem),
@@ -664,7 +744,7 @@ button {
 }
 
 .stack-heading {
-  margin-bottom: 39px;
+  margin-bottom: 40px;
 }
 
 .stack-section .section-heading h2 em {
@@ -679,12 +759,12 @@ button {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   align-items: stretch;
-  gap: 13px;
+  gap: 15px;
 }
 
 .skill-card {
-  min-height: 285px;
-  padding: 20px 18px;
+  min-height: 305px;
+  padding: 23px 20px;
   border: 1px solid #28394c;
   border-radius: 10px;
   background: linear-gradient(150deg, #141f2e, #101927 72%);
@@ -696,66 +776,66 @@ button {
   justify-content: space-between;
   color: #8799ad;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .skill-card-top span:last-child {
   color: var(--blue);
-  font-size: 15px;
+  font-size: 21px;
 }
 
 .skill-card h3 {
-  margin: 27px 0 8px;
-  font-size: 19px;
+  margin: 29px 0 8px;
+  font-size: 24px;
   font-weight: 620;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.06em;
 }
 
 .skill-card > p {
-  min-height: 42px;
+  min-height: 46px;
   margin: 0;
   color: #a1afbf;
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .skill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 16px 0 0;
+  gap: 7px;
+  margin: 17px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .skill-list li {
-  padding: 5px 8px;
+  padding: 6px 8px;
   border: 1px solid #304256;
   border-radius: 5px;
   background: #0d1724;
   color: #c4cfdb;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .education-section {
-  padding-block: 115px 125px;
+  padding-block: 125px 135px;
 }
 
 .education-heading {
-  margin-bottom: 40px;
+  margin-bottom: 45px;
 }
 
 .education-grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr 0.85fr;
-  gap: 13px;
+  gap: 15px;
 }
 
 .education-card {
   position: relative;
-  min-height: 215px;
-  padding: 21px;
+  min-height: 230px;
+  padding: 23px;
   overflow: hidden;
   border: 1px solid #293a4c;
   border-radius: 10px;
@@ -771,23 +851,24 @@ button {
 .education-period {
   color: var(--cyan);
   font-size: 9px;
+  padding: 5px 7px;
 }
 
 .education-card h3 {
   position: relative;
   z-index: 1;
   margin-top: 27px;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .education-card p {
   position: relative;
   z-index: 1;
   max-width: 350px;
-  margin: 8px 0 0;
+  margin: 9px 0 0;
   color: #a3b1c1;
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .education-card p span {
@@ -799,7 +880,7 @@ button {
   right: -3px;
   bottom: -34px;
   color: #66e4d10b;
-  font-size: 135px;
+  font-size: 155px;
   font-weight: 800;
   letter-spacing: -0.12em;
 }
@@ -809,7 +890,7 @@ button {
 }
 
 .education-notes h3 {
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .contact-section {
@@ -820,7 +901,7 @@ button {
 }
 
 .contact-inner {
-  padding-top: 69px;
+  padding-top: 75px;
 }
 
 .contact-section .section-kicker span {
@@ -831,12 +912,12 @@ button {
   display: grid;
   grid-template-columns: 1fr 0.8fr;
   align-items: end;
-  gap: 65px;
-  padding-block: 25px 82px;
+  gap: 70px;
+  padding-block: 30px 95px;
 }
 
 .contact-layout h2 {
-  font-size: clamp(46px, 6.4vw, 76px);
+  font-size: clamp(48px, 7vw, 86px);
 }
 
 .contact-layout h2 em {
@@ -844,21 +925,21 @@ button {
 }
 
 .contact-copy {
-  max-width: 410px;
-  margin: 19px 0 0;
+  max-width: 400px;
+  margin: 20px 0 0;
   color: #aab7c6;
-  font-size: 13px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .contact-links {
   display: grid;
-  gap: 8px;
+  gap: 12px;
   padding-bottom: 4px;
 }
 
 .contact-links a {
-  min-height: 48px;
+  min-height: 49px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -867,7 +948,7 @@ button {
   border: 1px solid #2d3e51;
   border-radius: 7px;
   color: #c6d1de;
-  font-size: 12px;
+  font-size: 14px;
   transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
 }
 
@@ -879,7 +960,7 @@ button {
 }
 
 .site-footer {
-  min-height: 81px;
+  min-height: 86px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -908,28 +989,28 @@ button {
 }
 
 .back-to-top {
-  padding-block: 7px;
+  padding-block: 8px;
   border-bottom: 1px solid #344456;
 }
 
-@media (max-width: 930px) {
+@media (max-width: 950px) {
   .hero {
-    grid-template-columns: 1fr 0.95fr;
-    gap: 38px;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 34px;
   }
 
   .hero h1 {
-    font-size: clamp(59px, 7.4vw, 86px);
+    font-size: clamp(62px, 8.2vw, 90px);
   }
 
   .hero-visual {
-    padding: 21px;
+    padding: 23px;
   }
 
   .strip-inner {
     flex-wrap: wrap;
     justify-content: flex-start;
-    padding-block: 17px;
+    padding-block: 19px;
   }
 
   .strip-inner p {
@@ -946,11 +1027,11 @@ button {
 
   .education-notes {
     grid-column: span 2;
-    min-height: 170px;
+    min-height: 190px;
   }
 }
 
-@media (max-width: 660px) {
+@media (max-width: 680px) {
   .section-wrap,
   .site-header,
   .strip-inner {
@@ -958,15 +1039,15 @@ button {
   }
 
   .site-header {
-    min-height: 73px;
+    min-height: 76px;
     flex-wrap: wrap;
-    gap: 12px;
-    padding-block: 11px;
+    gap: 13px;
+    padding-block: 13px;
   }
 
   .brand-mark {
-    width: 35px;
-    height: 35px;
+    width: 36px;
+    height: 36px;
     border-radius: 9px;
     font-size: 11px;
   }
@@ -984,63 +1065,75 @@ button {
     width: 100%;
     justify-content: space-between;
     gap: 12px;
-    padding-top: 9px;
+    padding-top: 11px;
     border-top: 1px solid var(--line);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .header-link {
-    gap: 6px;
+    gap: 8px;
     padding: 7px 9px;
-    font-size: 10px;
+    font-size: 11px;
+    min-height: 38px;
+    padding-inline: 10px;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+
+  .theme-toggle-label {
+    display: none;
   }
 
   .hero {
     display: block;
-    padding-block: 50px 57px;
+    padding-block: 55px 58px;
   }
 
   .eyebrow {
     gap: 6px;
     padding-inline: 8px;
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .hero h1 {
-    margin-block: 23px 18px;
-    font-size: clamp(59px, 14.5vw, 87px);
+    margin-block: 24px 19px;
+    font-size: clamp(65px, 16vw, 100px);
   }
 
   .hero-description {
     max-width: 390px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .hero-actions {
-    gap: 16px;
+    gap: 17px;
     margin-top: 24px;
   }
 
   .button {
-    min-height: 44px;
-    gap: 9px;
-    padding-inline: 10px;
+    min-height: 46px;
+    gap: 10px;
+    padding-inline: 11px;
     font-size: 10px;
   }
 
   .text-link {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .hero-meta {
-    gap: 8px;
-    margin-top: 30px;
-    font-size: 7px;
+    gap: 10px;
+    margin-top: 32px;
+    font-size: 8px;
   }
 
   .hero-visual {
-    margin: 39px 5px 6px 0;
-    padding: 18px 15px;
+    margin: 38px 7px 8px 0;
+    padding: 19px;
     border-radius: 12px;
   }
 
@@ -1054,77 +1147,78 @@ button {
 
   .flow-heading,
   .flow-footer {
-    font-size: 7px;
-  }
-
-  .flow-intro {
-    font-size: 11px;
-  }
-
-  .flow-step {
-    grid-template-columns: 31px 1fr 18px;
-    gap: 8px;
-    min-height: 58px;
-    padding-inline: 7px;
-  }
-
-  .flow-number {
-    width: 27px;
-    height: 27px;
     font-size: 8px;
   }
 
-  .flow-step-copy small {
-    font-size: 7px;
-  }
-
-  .flow-step-copy strong {
+  .flow-intro {
     font-size: 13px;
   }
 
+  .flow-step {
+    grid-template-columns: 34px 1fr 22px;
+    gap: 8px;
+    min-height: 62px;
+    padding-inline: 9px;
+  }
+
+  .flow-number {
+    width: 31px;
+    height: 31px;
+    font-size: 11px;
+  }
+
+  .flow-step-copy small {
+    font-size: 8px;
+  }
+
+  .flow-step-copy strong {
+    font-size: 14px;
+  }
+
   .flow-insight {
-    min-height: 58px;
-    font-size: 10px;
+    min-height: 66px;
+    font-size: 12px;
   }
 
   .strip-inner {
     display: grid;
-    gap: 9px;
-    padding-block: 15px;
+    gap: 12px;
+    padding-block: 18px;
   }
 
   .strip-inner p {
     min-width: 0;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .strip-label {
-    font-size: 7px;
+    font-size: 8px;
   }
 
   .experience-section,
   .education-section {
-    padding-block: 78px;
+    padding-block: 82px;
   }
 
   .section-heading {
     display: block;
-    margin-bottom: 33px;
+    margin-bottom: 35px;
   }
 
   .section-heading h2 {
-    font-size: 42px;
+    font-size: 46px;
   }
 
   .section-summary {
-    margin-top: 17px;
-    font-size: 12px;
+    margin-top: 20px;
+    font-size: 14px;
   }
 
   .experience-card {
-    grid-template-columns: 25px 1fr;
-    gap: 9px 13px;
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
     padding-block: 22px 23px;
+    padding: 17px;
   }
 
   .timeline-marker {
@@ -1132,12 +1226,14 @@ button {
   }
 
   .timeline-marker span {
-    font-size: 9px;
+    font-size: 11px;
+    width: 35px;
+    height: 35px;
   }
 
   .job-period {
-    padding-top: 4px;
-    font-size: 8px;
+    padding-top: 8px;
+    font-size: 9px;
   }
 
   .job-content {
@@ -1145,20 +1241,20 @@ button {
   }
 
   .job-title-row h3 {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .job-role {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .job-content ul {
-    margin-block: 14px 12px;
-    font-size: 11px;
+    margin-block: 16px 13px;
+    font-size: 13px;
   }
 
   .stack-section {
-    padding-block: 75px;
+    padding-block: 80px;
   }
 
   .skills-grid {
@@ -1166,68 +1262,68 @@ button {
   }
 
   .skill-card {
-    min-height: 285px;
-    padding: 17px 12px;
+    min-height: 300px;
+    padding: 18px 13px;
   }
 
   .skill-card h3 {
-    margin-top: 22px;
-    font-size: 17px;
+    margin-top: 24px;
+    font-size: 20px;
   }
 
   .skill-card > p {
-    min-height: 57px;
-    font-size: 10px;
+    min-height: 60px;
+    font-size: 12px;
   }
 
   .skill-list {
     gap: 5px;
-    margin-top: 13px;
+    margin-top: 14px;
   }
 
   .skill-list li {
-    padding: 4px 6px;
-    font-size: 8px;
+    padding: 5px 6px;
+    font-size: 10px;
   }
 
   .education-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 12px;
   }
 
   .education-card,
   .education-notes {
     grid-column: auto;
-    min-height: 175px;
-    padding: 18px 15px;
+    min-height: 200px;
+    padding: 20px;
   }
 
   .education-card h3 {
-    margin-top: 21px;
+    margin-top: 22px;
   }
 
   .contact-inner {
-    padding-top: 53px;
+    padding-top: 58px;
   }
 
   .contact-layout {
     grid-template-columns: 1fr;
-    gap: 29px;
-    padding-block: 14px 53px;
+    gap: 35px;
+    padding-block: 17px 60px;
   }
 
   .contact-layout h2 {
-    font-size: clamp(46px, 11vw, 66px);
+    font-size: clamp(48px, 12vw, 70px);
   }
 
   .contact-links a {
     min-height: 45px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .site-footer {
     flex-wrap: wrap;
-    padding-block: 14px;
+    padding-block: 17px;
   }
 
   .site-footer > span {
@@ -1248,11 +1344,15 @@ button {
   }
 
   .hero h1 {
-    font-size: 56px;
+    font-size: 62px;
   }
 
   .hero-actions {
     gap: 12px;
+  }
+
+  .text-link {
+    font-size: 9px;
   }
 
   .button {
@@ -1263,16 +1363,22 @@ button {
 
   .hero-visual {
     padding-inline: 12px;
+    padding: 15px;
   }
 
   .flow-step {
-    grid-template-columns: 29px 1fr 16px;
+    grid-template-columns: 31px 1fr 18px;
     gap: 6px;
-    padding-inline: 5px;
+    padding-inline: 7px;
+  }
+
+  .flow-number {
+    width: 28px;
+    height: 28px;
   }
 
   .flow-step-copy strong {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .skill-card {
